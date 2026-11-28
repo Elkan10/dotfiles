@@ -39,6 +39,10 @@
         ];
     };
 
+    flake-file.inputs = { 
+        disko.url = "github:nix-community/disko";
+    };
+
     flake.nixosModules.laptop-disko = {...}: {
         disko.devices = {
             disk.main = {
