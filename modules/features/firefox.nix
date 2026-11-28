@@ -30,6 +30,10 @@
                             install_url = "https://addons.mozilla.org/firefox/downloads/latest/sidebery/latest.xpi";
                             installation_mode = "force_installed";
                         };                     
+                        "ghosttext@bfred.it" = {
+                            install_url = "https://addons.mozilla.org/firefox/downloads/latest/ghosttext/latest.xpi";
+                            installation_mode = "force_installed";
+                        };
                     };
                 };
             };

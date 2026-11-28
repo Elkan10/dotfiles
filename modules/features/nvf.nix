@@ -3,6 +3,7 @@
         packages.myNeovim = (inputs.nvf.lib.neovimConfiguration {
             inherit pkgs;
             modules = [ (inputs.import-tree ../../nvim) ];
+            extraSpecialArgs = { flakeInputs = inputs; };
         }).neovim;
     };
 

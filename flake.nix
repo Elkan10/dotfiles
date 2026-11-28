@@ -19,6 +19,10 @@
             url = "github:oxalica/rust-overlay";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        nvim-ghost = {
+            url = "github:subnut/nvim-ghost.nvim";
+            flake = false;
+        };
     };
 
     outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
