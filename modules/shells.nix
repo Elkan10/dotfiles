@@ -1,18 +1,21 @@
 { inputs, self, ... }: {
-  flake.lib = {
-    mkPythonShell = { pkgs, python ? pkgs.python3, nativeLibs ? [ ] }:
-      let
-        libs = [ pkgs.zlib pkgs.stdenv.cc.cc.lib ] ++ nativeLibs;
-      in
-      pkgs.mkShell {
-        packages = [ python pkgs.uv pkgs.ruff ] ++ libs;
-        UV_PYTHON = "${python}/bin/python";
-        UV_PYTHON_DOWNLOADS = "never";
-        LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath libs;
-        shellHook = /* bash */ ''
+    flake-file.inputs = {
+        rust-overlay.url = "github:oxalica/rust-overlay";
+    };
+
+    flake.lib = {
+        mkPythonShell = { pkgs, python ? pkgs.python3, nativeLibs ? [ ] }:
+            let
+                libs = [ pkgs.zlib pkgs.stdenv.cc.cc.lib ] ++ nativeLibs;
+            in
+                pkgs.mkShell {
+                    packages = [ python pkgs.uv pkgs.ruff ] ++ libs;
+                    UV_PYTHON_DOWNLOADS = "never";
+                    LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath libs;
+                    shellHook = /* bash */ ''
           export VIRTUAL_ENV_DISABLE_PROMPT=1
           if [ ! -d .venv ]; then
-            uv venv .venv >&2
+            uv venv --python "${python}/bin/python" .venv >&2
           fi
           source .venv/bin/activate
 
@@ -28,25 +31,25 @@
             fi
             echo "$current" > "$stamp"
           fi
-        '';
-      };
+                    '';
+                };
 
-    mkRustShell =
-      { pkgs
-      , toolchain ? null       # a ready-made toolchain derivation, wins if set
-      , toolchainFile ? null   # path to a rust-toolchain.toml, e.g. ./rust-toolchain.toml
-      , nativeLibs ? [ ]       # C libs for -sys crates, e.g. [ pkgs.postgresql ]
-      , extraPackages ? [ ]    # extra tools, e.g. [ pkgs.cargo-nextest ]
-      }:
-      let
-        rpkgs = pkgs.extend inputs.rust-overlay.overlays.default;
+        mkRustShell =
+            { pkgs
+            , toolchain ? null       # a ready-made toolchain derivation, wins if set
+            , toolchainFile ? null   # path to a rust-toolchain.toml, e.g. ./rust-toolchain.toml
+            , nativeLibs ? [ ]       # C libs for -sys crates, e.g. [ pkgs.postgresql ]
+            , extraPackages ? [ ]    # extra tools, e.g. [ pkgs.cargo-nextest ]
+            }:
+            let
+                rpkgs = pkgs.extend inputs.rust-overlay.overlays.default;
 
-        rustToolchain =
-          if toolchain != null then toolchain
-          else if toolchainFile != null then rpkgs.rust-bin.fromRustupToolchainFile toolchainFile
-          else rpkgs.rust-bin.stable.latest.default.override {
-            extensions = [ "rust-src" "rust-analyzer" "clippy" "rustfmt" ];
-          };
+                rustToolchain =
+                    if toolchain != null then toolchain
+                    else if toolchainFile != null then rpkgs.rust-bin.fromRustupToolchainFile toolchainFile
+                    else rpkgs.rust-bin.stable.latest.default.override {
+                            extensions = [ "rust-src" "rust-analyzer" "clippy" "rustfmt" ];
+                        };
 
                 libs = [ pkgs.openssl ] ++ nativeLibs;
             in

@@ -1,5 +1,9 @@
 { self, inputs, lib, ... }:
 {
+    flake-file.inputs = {
+        awww.url = "git+https://codeberg.org/LGFae/awww";
+    };
+
     flake.lib = {
         genLuaMonitors = monitors:
             lib.concatMapStringsSep "\n" (m: (''
@@ -115,6 +119,8 @@
                     pkgs.libnotify
                     pkgs.hyprshot
                     pkgs.wl-clipboard
+
+                    inputs.awww.packages.${pkgs.stdenv.hostPlatform.system}.awww
 
                     pkgs.adwaita-icon-theme
                     pkgs.bibata-cursors
