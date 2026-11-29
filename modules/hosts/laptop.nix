@@ -23,6 +23,8 @@
 
             self.nixosModules.proton-vpn
             self.nixosModules.distrobox
+
+            self.nixosModules.minecraft
         ];
     };
 

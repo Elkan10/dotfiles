@@ -85,8 +85,12 @@
         users.users.elvis = {
             isNormalUser = true;
             description = "Elvis";
-            extraGroups = ["networkmanager" "wheel" "input" "uinput" "audio" "scanner"];
+            extraGroups = ["networkmanager" "wheel" "input" "uinput" "audio" "scanner" "docker"];
             shell = pkgs.bash;
+        };
+
+        networking.hosts = {
+            "127.0.0.1" = [ "wiki.futf.local" "mailpit.futf.local" ];
         };
 
         system.stateVersion = "23.11";
