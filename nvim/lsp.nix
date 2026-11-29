@@ -2,9 +2,21 @@
     vim = {
         lsp.enable = true;
         lsp.presets.tailwindcss-language-server.enable = true;
+        lsp.servers.nixd.settings.nixd = {
+            nixpkgs.expr = /* nix */ ''import (builtins.getFlake "/home/elvis/.dotfiles").inputs.nixpkgs {}'';
+            options = {
+                nixos.expr = /* nix */ ''(builtins.getFlake "/home/elvis/.dotfiles").nixosConfigurations.desktop.options'';
+            };
+        };
         languages = {
             enableTreesitter = true;
-            nix.enable = true;
+            nix = {
+                enable = true;
+                lsp = {
+                    enable = true;
+                    servers = [ "nixd" ];
+                };
+            };
             rust.enable = true;
             lua.enable = true;
             tex.enable = true;
@@ -25,6 +37,8 @@
             vue.enable = true;
         };
     };
+
+
     vim.extraPlugins = {
         vimtex = {
             package = pkgs.vimPlugins.vimtex;
