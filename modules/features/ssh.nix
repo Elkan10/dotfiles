@@ -17,5 +17,7 @@
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKQ9Reea9M197dhxIJ9tQnunzYNYyIKd1prcDf0avwcv elvis@desktop"
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKgbAHl+Hbk8KGjjHH14W6KEu2HEtpOODQzkFyYXaWTH elvis@laptop"
         ];
+
+        nix.settings.trusted-users = ["root" "elvis"];
     };
 }
