@@ -5,7 +5,6 @@
         virtualisation.docker.enable = true;
 
         environment.systemPackages = [
-            pkgs.texliveFull
             pkgs.zathura
         ];
 
