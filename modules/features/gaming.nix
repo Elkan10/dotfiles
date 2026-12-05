@@ -34,6 +34,7 @@
             pkgs.anki
 
             pkgs.pixelorama
+            pkgs.inkscape
         ];
 
         programs.steam = {
