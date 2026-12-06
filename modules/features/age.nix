@@ -13,5 +13,9 @@
         ];
 
         age.secrets.pumpkin-mc.file = ../../secrets/pumpkin-mc.age;
+        age.secrets.ollama-key = {
+            owner = "nginx";
+            file = ../../secrets/ollama-key.age;
+        };
     };
 }

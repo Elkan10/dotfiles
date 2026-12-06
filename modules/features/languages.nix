@@ -6,6 +6,7 @@
 
         environment.systemPackages = [
             pkgs.zathura
+            pkgs.opencode
         ];
 
     };
